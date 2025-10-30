@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  emaildb:
+    image: postgres:15
+    container_name: email_db
+    restart: always
+    environment:
+      POSTGRES_USER: email_user
+      POSTGRES_PASSWORD: email123
+      POSTGRES_DB: emailBD
+    ports:
+      - "5434:5432"  # Porta externa alterada para evitar conflito
+    volumes:
+      - email_data:/var/lib/postgresql/data
+
+volumes:
+  email_data:
